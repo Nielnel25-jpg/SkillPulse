@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: skillpulse
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/skillpulse?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    properties:
+      hibernate:
+        format_sql: false
+  sql:
+    init:
+      mode: ${SQL_INIT_MODE:never}
+
+server:
+  port: ${PORT:8080}
+
+app:
+  auth:
+    secret: ${AUTH_SECRET:skillpulse-dev-secret-change-in-production-min-32-chars}
+    token-ttl-seconds: ${AUTH_TOKEN_TTL_SECONDS:86400}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/skillpulse}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
