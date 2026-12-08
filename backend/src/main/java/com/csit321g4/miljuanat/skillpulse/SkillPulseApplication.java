@@ -9,4 +9,3 @@ public class SkillPulseApplication {
         SpringApplication.run(SkillPulseApplication.class, args);
     }
 }
-    
