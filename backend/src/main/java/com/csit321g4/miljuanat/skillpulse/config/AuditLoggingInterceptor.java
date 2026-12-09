@@ -12,10 +12,6 @@ import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-/**
- * Automatically records an audit log entry for successful mutating API calls
- * that did not already record a more specific domain audit event.
- */
 @Component
 public class AuditLoggingInterceptor implements HandlerInterceptor {
 

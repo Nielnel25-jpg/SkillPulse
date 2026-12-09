@@ -50,7 +50,6 @@ public class SkillController {
         auditLog.log("SKILL_DELETE", user.getEmail(), "SKILL", "Deleted skill #" + id);
     }
 
-    /** Bulk CSV Import for Skill Taxonomy (BE-23). format: Name,Description,ParentName */
     @PostMapping("/bulk-import")
     public BulkImportResult bulkImport(@RequestHeader(value = "Authorization", required = false) String auth,
                                        @RequestBody String csvContent) {

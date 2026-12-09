@@ -2,7 +2,6 @@ package com.csit321g4.miljuanat.skillpulse.entity;
 
 import jakarta.persistence.*;
 
-/** One row per question per submission (selectedIndex null = skipped) so mastery denominators are complete. */
 @Entity
 @Table(name = "answers")
 public class Answer {

@@ -7,9 +7,6 @@ import com.csit321g4.miljuanat.skillpulse.repository.UserRepository;
 import java.util.Arrays;
 import org.springframework.stereotype.Component;
 
-/**
- * Resolves the caller from the Authorization header using HMAC-signed tokens and enforces roles.
- */
 @Component
 public class AuthGuard {
 

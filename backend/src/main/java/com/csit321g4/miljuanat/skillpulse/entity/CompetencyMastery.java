@@ -3,10 +3,6 @@ package com.csit321g4.miljuanat.skillpulse.entity;
 import jakarta.persistence.*;
 import java.time.Instant;
 
-/**
- * Tracks a student's persistent mastery score and proficiency level for a skill.
- * Auto-recalculated upon each assessment submission.
- */
 @Entity
 @Table(
     name = "competency_mastery",

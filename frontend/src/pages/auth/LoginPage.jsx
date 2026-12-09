@@ -14,7 +14,6 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // If already logged in, redirect immediately
   if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
   }

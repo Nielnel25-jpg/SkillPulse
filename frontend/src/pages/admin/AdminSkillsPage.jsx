@@ -12,12 +12,10 @@ export default function AdminSkillsPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // Forms
   const [showBulkImport, setShowBulkImport] = useState(false);
   const [bulkCsv, setBulkCsv] = useState('');
   const [importResult, setImportResult] = useState(null);
 
-  // New skill form
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [parentId, setParentId] = useState('');
@@ -108,7 +106,6 @@ export default function AdminSkillsPage() {
     }
   };
 
-  // Group into tree: roots (parentId === null or missing parent) and children
   const skillIds = new Set(skills.map((s) => s.id));
   const roots = skills.filter((s) => !s.parentId || !skillIds.has(s.parentId));
   const childrenMap = {};
@@ -135,7 +132,7 @@ export default function AdminSkillsPage() {
             : { paddingLeft: `${depth * 1.5 + 0.5}rem`, borderBottom: '1px dashed var(--border)' }}
         >
           <div>
-            {isRoot ? <strong>📁 {node.name}</strong> : <span>↳ <strong>{node.name}</strong></span>}
+            {isRoot ? <strong>{node.name}</strong> : <span>↳ <strong>{node.name}</strong></span>}
             {node.description && <div className="muted" style={{ fontSize: '0.75rem' }}>{node.description}</div>}
           </div>
           {user?.role === 'ADMIN' && (
@@ -174,17 +171,16 @@ export default function AdminSkillsPage() {
             setShowBulkImport((s) => !s);
           }}
         >
-          {showBulkImport ? 'Close Import' : '📥 Bulk CSV Import'}
+          {showBulkImport ? 'Close Import' : 'Bulk CSV Import'}
         </button>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
       {success && <div className="alert alert-success">{success}</div>}
 
-      {/* Bulk CSV Import Panel */}
       {showBulkImport && (
         <div className="panel" style={{ border: '2px dashed var(--primary)' }}>
-          <h2>📥 Bulk Import Skill Taxonomy (CSV)</h2>
+          <h2>Bulk Import Skill Taxonomy (CSV)</h2>
           <p className="muted" style={{ marginBottom: '0.75rem' }}>
             Paste comma-separated rows. Expected format: <code>SkillName,Description,ParentTopicName</code>
           </p>
@@ -218,7 +214,6 @@ export default function AdminSkillsPage() {
       )}
 
       <div className="grid-2">
-        {/* Creation Form */}
         <div className="panel">
           <h2>+ Add Taxonomy Node</h2>
           <form onSubmit={handleCreate}>
@@ -265,7 +260,6 @@ export default function AdminSkillsPage() {
           </form>
         </div>
 
-        {/* Tree Display */}
         <div className="panel">
           <h2>Taxonomy Hierarchy ({skills.length} nodes)</h2>
           {loading ? (

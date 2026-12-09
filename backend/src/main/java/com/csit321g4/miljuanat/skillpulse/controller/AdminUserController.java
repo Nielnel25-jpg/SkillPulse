@@ -31,7 +31,6 @@ public class AdminUserController {
         this.auditLog = auditLog;
     }
 
-    /** POST /api/admin/users - create a Student, Instructor or Admin account. */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse create(@RequestHeader(value = "Authorization", required = false) String auth,
@@ -42,7 +41,6 @@ public class AdminUserController {
         return res;
     }
 
-    /** GET /api/admin/users?role=STUDENT - list users, optionally by role. */
     @GetMapping
     public List<UserResponse> list(@RequestHeader(value = "Authorization", required = false) String auth,
                                    @RequestParam(required = false) Role role) {
@@ -80,7 +78,6 @@ public class AdminUserController {
         return res;
     }
 
-    /** DELETE = deactivate (soft delete) so historical responses stay intact. */
     @DeleteMapping("/{id}")
     public UserResponse deactivate(@RequestHeader(value = "Authorization", required = false) String auth,
                                    @PathVariable Long id) {
@@ -90,7 +87,6 @@ public class AdminUserController {
         return res;
     }
 
-    /** DELETE /api/admin/users/{id}/permanent - removes the user completely. */
     @DeleteMapping("/{id}/permanent")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deletePermanently(@RequestHeader(value = "Authorization", required = false) String auth,
@@ -100,7 +96,6 @@ public class AdminUserController {
         auditLog.log("USER_DELETE_PERMANENT", user.getEmail(), "USER", "Permanently deleted user #" + id);
     }
 
-    /** Bulk CSV Import endpoint (BE-23). */
     @PostMapping("/bulk-import")
     public BulkImportResult bulkImport(@RequestHeader(value = "Authorization", required = false) String auth,
                                        @RequestBody String csvContent) {
@@ -145,7 +140,6 @@ public class AdminUserController {
         }
     }
 
-    /** Parses a single CSV line respecting double-quoted fields and escaped quotes (""). */
     public static List<String> parseCsvLine(String line) {
         List<String> fields = new ArrayList<>();
         StringBuilder current = new StringBuilder();

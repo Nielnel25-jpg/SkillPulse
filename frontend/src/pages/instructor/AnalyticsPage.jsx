@@ -20,13 +20,11 @@ export default function AnalyticsPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
 
-  // Drill-down student state (FE-12, FE-19)
   const [selectedStudentId, setSelectedStudentId] = useState(null);
   const [drilldown, setDrilldown] = useState(null);
   const [loadingDrilldown, setLoadingDrilldown] = useState(false);
   const [feedbackSuccess, setFeedbackSuccess] = useState('');
 
-  // Manual grading state: { [answerId]: { points: number, feedback: string } }
   const [gradeInputs, setGradeInputs] = useState({});
 
   useEffect(() => {
@@ -81,7 +79,6 @@ export default function AnalyticsPage() {
         user?.token
       );
       setFeedbackSuccess('Feedback and score saved successfully!');
-      // Refresh drilldown and analytics
       const updated = await api.getStudentDrilldown(selectedStudentId, user?.token);
       setDrilldown(updated);
       const updatedAnalytics = await api.analytics(threshold, user?.token);
@@ -106,7 +103,7 @@ export default function AnalyticsPage() {
       <div className="row-between">
         <p className="page-title">Class Performance Analytics</p>
         <button className="btn btn-ghost btn-sm" disabled={!data?.students?.length} onClick={exportCsv}>
-          📥 Export Class CSV
+          Export Class CSV
         </button>
       </div>
 
@@ -176,7 +173,6 @@ export default function AnalyticsPage() {
         )}
       </div>
 
-      {/* Student Drill-Down & Feedback Panel (FE-12, FE-19) */}
       {selectedStudentId && (
         <div className="panel" style={{ border: '2px solid var(--primary)' }}>
           <div className="row-between">
@@ -243,7 +239,6 @@ export default function AnalyticsPage() {
                             </div>
                           )}
 
-                          {/* Manual Grading & Feedback Controls (FE-19) */}
                           {rev.answerId && (
                             <div style={{ marginTop: '0.5rem', display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                               <label style={{ fontSize: '0.75rem', fontWeight: 600 }}>Adjust Points:</label>

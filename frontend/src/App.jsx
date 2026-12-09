@@ -54,29 +54,24 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          
-          {/* Protected general routes */}
+
           <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
           <Route path="/account" element={<PrivateRoute><EditAccountPage /></PrivateRoute>} />
           <Route path="/classes" element={<PrivateRoute roles={['INSTRUCTOR', 'STUDENT']}><ClassesPage /></PrivateRoute>} />
           <Route path="/classes/:id" element={<PrivateRoute role="STUDENT"><StudentClassDashboardPage /></PrivateRoute>} />
 
-          {/* Instructor routes */}
           <Route path="/assessments" element={<PrivateRoute role="INSTRUCTOR"><AssessmentsPage /></PrivateRoute>} />
           <Route path="/assessments/:id" element={<PrivateRoute role="INSTRUCTOR"><AssessmentBuilderPage /></PrivateRoute>} />
           <Route path="/analytics" element={<PrivateRoute role="INSTRUCTOR"><AnalyticsPage /></PrivateRoute>} />
 
-          {/* Student routes */}
           <Route path="/take/:id" element={<PrivateRoute role="STUDENT"><TakeAssessmentPage /></PrivateRoute>} />
           <Route path="/results/:id" element={<PrivateRoute role="STUDENT"><ResultPage /></PrivateRoute>} />
           <Route path="/history" element={<PrivateRoute role="STUDENT"><HistoryPage /></PrivateRoute>} />
 
-          {/* Admin routes */}
           <Route path="/admin/users" element={<PrivateRoute role="ADMIN"><AdminUsersPage /></PrivateRoute>} />
           <Route path="/admin/skills" element={<PrivateRoute role="ADMIN"><AdminSkillsPage /></PrivateRoute>} />
           <Route path="/admin/system" element={<PrivateRoute role="ADMIN"><AdminSystemPage /></PrivateRoute>} />
 
-          {/* Root & Fallback */}
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

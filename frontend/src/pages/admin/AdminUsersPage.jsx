@@ -13,7 +13,6 @@ export default function AdminUsersPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // Forms state
   const [showAddForm, setShowAddForm] = useState(false);
   const [showBulkImport, setShowBulkImport] = useState(false);
   const [bulkCsv, setBulkCsv] = useState('');
@@ -160,7 +159,7 @@ export default function AdminUsersPage() {
               setShowAddForm(false);
             }}
           >
-            {showBulkImport ? 'Close Import' : '📥 Bulk CSV Import'}
+            {showBulkImport ? 'Close Import' : 'Bulk CSV Import'}
           </button>
           <button
             className="btn btn-primary btn-sm"
@@ -174,10 +173,9 @@ export default function AdminUsersPage() {
       {error && <div className="alert alert-error">{error}</div>}
       {success && <div className="alert alert-success">{success}</div>}
 
-      {/* Bulk CSV Import Panel (FE-17) */}
       {showBulkImport && (
         <div className="panel" style={{ border: '2px dashed var(--primary)' }}>
-          <h2>📥 Bulk Import Users (CSV)</h2>
+          <h2>Bulk Import Users (CSV)</h2>
           <p className="muted" style={{ marginBottom: '0.75rem' }}>
             Paste comma-separated rows. Expected format: <code>fullName,email,password,role,extraField(studentNumber/department)</code>
           </p>

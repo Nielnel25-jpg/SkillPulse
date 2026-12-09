@@ -3,7 +3,6 @@ package com.csit321g4.miljuanat.skillpulse.entity;
 import jakarta.persistence.*;
 import java.time.Instant;
 
-/** A course/class created by an instructor, identified by a unique join code. */
 @Entity
 @Table(name = "classes")
 public class Classroom {

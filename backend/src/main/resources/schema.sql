@@ -1,9 +1,3 @@
--- =====================================================================
--- SkillPulse Database Schema (DB-01 / DB-02)
--- MySQL 8+ / MariaDB 10+ DDL (Hibernate manages PostgreSQL DDL when postgres profile is active)
--- =====================================================================
-
--- 1. Base User table
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(255) NOT NULL,
@@ -14,27 +8,23 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 2. Student subtype table (Joined inheritance)
 CREATE TABLE IF NOT EXISTS students (
     id BIGINT PRIMARY KEY,
     student_number VARCHAR(100),
     CONSTRAINT fk_students_user FOREIGN KEY (id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 3. Instructor subtype table (Joined inheritance)
 CREATE TABLE IF NOT EXISTS instructors (
     id BIGINT PRIMARY KEY,
     department VARCHAR(255),
     CONSTRAINT fk_instructors_user FOREIGN KEY (id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 4. Admin subtype table (Joined inheritance)
 CREATE TABLE IF NOT EXISTS admins (
     id BIGINT PRIMARY KEY,
     CONSTRAINT fk_admins_user FOREIGN KEY (id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 5. Skills taxonomy (hierarchical with self-referencing parent)
 CREATE TABLE IF NOT EXISTS skills (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL UNIQUE,
@@ -43,7 +33,6 @@ CREATE TABLE IF NOT EXISTS skills (
     CONSTRAINT fk_skills_parent FOREIGN KEY (parent_id) REFERENCES skills(id) ON DELETE SET NULL
 );
 
--- 5.5. Classes & Enrollments
 CREATE TABLE IF NOT EXISTS classes (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -65,7 +54,6 @@ CREATE TABLE IF NOT EXISTS enrollments (
     CONSTRAINT fk_enrollments_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 
--- 6. Assessments
 CREATE TABLE IF NOT EXISTS assessments (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -80,7 +68,6 @@ CREATE TABLE IF NOT EXISTS assessments (
     CONSTRAINT fk_assessments_classroom FOREIGN KEY (classroom_id) REFERENCES classes(id) ON DELETE SET NULL
 );
 
--- 7. Questions
 CREATE TABLE IF NOT EXISTS questions (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     assessment_id BIGINT NOT NULL,
@@ -93,7 +80,6 @@ CREATE TABLE IF NOT EXISTS questions (
     CONSTRAINT fk_questions_skill FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT
 );
 
--- 8. Question Options
 CREATE TABLE IF NOT EXISTS question_options (
     question_id BIGINT NOT NULL,
     position INT NOT NULL,
@@ -102,7 +88,6 @@ CREATE TABLE IF NOT EXISTS question_options (
     CONSTRAINT fk_options_question FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
 );
 
--- 9. Submissions
 CREATE TABLE IF NOT EXISTS submissions (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     assessment_id BIGINT NOT NULL,
@@ -115,7 +100,6 @@ CREATE TABLE IF NOT EXISTS submissions (
     CONSTRAINT fk_submissions_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
 );
 
--- 10. Answers
 CREATE TABLE IF NOT EXISTS answers (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     submission_id BIGINT NOT NULL,
@@ -129,7 +113,6 @@ CREATE TABLE IF NOT EXISTS answers (
     CONSTRAINT fk_answers_question FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
 );
 
--- 11. Competency Mastery (Persistent student-skill mastery calculation)
 CREATE TABLE IF NOT EXISTS competency_mastery (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     student_id BIGINT NOT NULL,
@@ -144,7 +127,6 @@ CREATE TABLE IF NOT EXISTS competency_mastery (
     CONSTRAINT fk_mastery_skill FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE
 );
 
--- 12. Audit Logs
 CREATE TABLE IF NOT EXISTS audit_logs (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     action VARCHAR(100) NOT NULL,
@@ -154,7 +136,6 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 13. System Settings
 CREATE TABLE IF NOT EXISTS system_settings (
     setting_key VARCHAR(255) PRIMARY KEY,
     setting_value VARCHAR(255) NOT NULL,

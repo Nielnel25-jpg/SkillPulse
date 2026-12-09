@@ -31,14 +31,12 @@ public class DataInitializer implements CommandLineRunner {
         if (users.count() > 0)
             return;
 
-        // 1. Seed Admin
         Admin admin = new Admin();
         admin.setFullName("System Administrator");
         admin.setEmail("admin@skillpulse.edu");
         admin.setPasswordHash(encoder.encode("admin123"));
         users.save(admin);
 
-        // 2. Seed Hierarchical Skills Taxonomy
         Skill prog = new Skill();
         prog.setName("Programming Foundations");
         prog.setDescription("Fundamental computer programming concepts and syntax");

@@ -8,7 +8,6 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
 
-  // step: 'email' -> 'reset' -> 'done'
   const [step, setStep] = useState('email');
   const [email, setEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');

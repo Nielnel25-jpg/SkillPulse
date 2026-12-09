@@ -31,7 +31,6 @@ public class AuditLogService {
                 attrs.setAttribute(AUDIT_LOGGED_ATTR, Boolean.TRUE, RequestAttributes.SCOPE_REQUEST);
             }
         } catch (Exception e) {
-            // Keep business operation safe from logging errors
         }
     }
 

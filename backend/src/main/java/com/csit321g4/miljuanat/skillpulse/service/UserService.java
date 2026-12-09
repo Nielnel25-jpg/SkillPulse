@@ -132,7 +132,6 @@ public class UserService {
         return toResponse(user);
     }
 
-    /** Removes the user and dependent records completely. Cannot be undone. */
     public void deletePermanently(Long id) {
         User user = find(id);
         if (user instanceof Student) {

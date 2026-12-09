@@ -31,19 +31,16 @@ public class AuthController {
         return authService.login(req);
     }
 
-    /** Step 1 of forgot password: confirm the email belongs to an active account. */
     @PostMapping("/forgot-password/verify")
     public MessageResponse verifyForgotPasswordEmail(@Valid @RequestBody ForgotPasswordVerifyRequest req) {
         return authService.verifyResetEmail(req);
     }
 
-    /** Step 2 of forgot password: set a new password for that email. */
     @PostMapping("/forgot-password/reset")
     public MessageResponse resetForgottenPassword(@Valid @RequestBody ForgotPasswordResetRequest req) {
         return authService.resetPassword(req);
     }
 
-    /** Authenticated password change requiring the current password for verification. */
     @PostMapping("/change-password")
     public MessageResponse changePassword(
             @RequestHeader(value = "Authorization", required = false) String auth,

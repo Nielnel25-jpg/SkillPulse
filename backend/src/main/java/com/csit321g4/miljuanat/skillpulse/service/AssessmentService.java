@@ -64,7 +64,6 @@ public class AssessmentService {
                 .map(a -> toResponse(a, false, null)).toList();
     }
 
-    /** Published assessments visible to this student (only for classes they are enrolled in). */
     @Transactional(readOnly = true)
     public List<AssessmentResponse> listAvailable(Student student) {
         Set<Long> enrolledClassIds = enrollments.findByStudentIdOrderByEnrolledAtDesc(student.getId()).stream()
@@ -76,7 +75,6 @@ public class AssessmentService {
                 .toList();
     }
 
-    /** Instructors (owner only) see answer keys; students see published assessments or closed ones they submitted, without keys. */
     @Transactional(readOnly = true)
     public AssessmentResponse get(User viewer, Long id) {
         Assessment a = find(id);
@@ -205,7 +203,7 @@ public class AssessmentService {
     }
 
     private AssessmentResponse toResponse(Assessment a, boolean withQuestions, Boolean submitted) {
-        boolean showKey = submitted == null; // instructor view
+        boolean showKey = submitted == null;
         List<QuestionResponse> qs = withQuestions
                 ? a.getQuestions().stream().map(q -> new QuestionResponse(q.getId(), q.getText(), List.copyOf(q.getOptions()),
                         showKey ? q.getCorrectIndex() : null, q.getPoints(), q.getSkill().getId(), q.getSkill().getName(), q.getQuestionType())).toList()

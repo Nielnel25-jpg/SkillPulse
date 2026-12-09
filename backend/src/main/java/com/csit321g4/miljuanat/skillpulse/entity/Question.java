@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Question tagged with one skill; points act as its weight in mastery. Supports multiple-choice and short-answer. */
 @Entity
 @Table(name = "questions")
 public class Question {

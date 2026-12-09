@@ -37,7 +37,6 @@ public class AuthService {
         this.auditLogService = auditLogService;
     }
 
-    /** Public self-registration for students and instructors. Admins cannot self-register. */
     public UserResponse register(RegisterRequest req) {
         if (!systemSettingService.isSelfRegistrationAllowed()) {
             throw ApiException.forbidden("Self-registration is currently disabled");
@@ -54,7 +53,6 @@ public class AuthService {
                 req.department() != null ? req.department().trim() : null));
     }
 
-    /** Verifies email and password, returning an HMAC-signed bearer token. */
     @Transactional(readOnly = true)
     public LoginResponse login(LoginRequest req) {
         String cleanEmail = req.email() == null ? "" : req.email().trim();
@@ -68,14 +66,12 @@ public class AuthService {
         return new LoginResponse(token, user.getId(), user.getFullName(), user.getEmail(), user.getRole());
     }
 
-    /** Forgot password step 1: checks that the email belongs to an active account. */
     @Transactional(readOnly = true)
     public MessageResponse verifyResetEmail(ForgotPasswordVerifyRequest req) {
         findResettableUser(req.email());
         return new MessageResponse("Email verified. You can now set a new password.");
     }
 
-    /** Forgot password step 2: sets a new password for an existing, active account. */
     public MessageResponse resetPassword(ForgotPasswordResetRequest req) {
         User user = findResettableUser(req.email());
         user.setPasswordHash(encoder.encode(req.newPassword()));
@@ -85,7 +81,6 @@ public class AuthService {
         return new MessageResponse("Password updated. You can now sign in with your new password.");
     }
 
-    /** Authenticated password change: verifies the user's current password before updating. */
     public MessageResponse changePassword(User user, ChangePasswordRequest req) {
         if (!encoder.matches(req.currentPassword(), user.getPasswordHash())) {
             throw ApiException.badRequest("Current password is incorrect");

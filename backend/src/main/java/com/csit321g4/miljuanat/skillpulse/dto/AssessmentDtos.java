@@ -23,7 +23,6 @@ public final class AssessmentDtos {
                                   @Min(1) Integer points,
                                   @NotNull Long skillId,
                                   String questionType) {}
-    /** correctIndex is null when the viewer is a student. */
     public record QuestionResponse(Long id, String text, List<String> options, Integer correctIndex,
                                    int points, Long skillId, String skillName, String questionType) {}
 
@@ -45,7 +44,6 @@ public final class AssessmentDtos {
     public record SkillMasteryResponse(Long skillId, String skillName, long earned, long possible, double percent, String level) {}
     public record StudentSummary(Long studentId, String fullName, long earned, long possible,
                                  double percent, boolean atRisk) {}
-    /** skills are sorted weakest-first. */
     public record ClassAnalytics(List<SkillMasteryResponse> skills, List<StudentSummary> students,
                                  double threshold, long submissions) {}
 

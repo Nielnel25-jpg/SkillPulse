@@ -5,7 +5,6 @@ import com.csit321g4.miljuanat.skillpulse.enums.Role;
 import jakarta.persistence.*;
 import java.time.Instant;
 
-/** Abstract base of the user hierarchy (JOINED inheritance: users + students/instructors/admins). */
 @Entity
 @Table(name = "users")
 @Inheritance(strategy = InheritanceType.JOINED)

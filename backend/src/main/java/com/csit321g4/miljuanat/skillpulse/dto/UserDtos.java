@@ -18,7 +18,6 @@ public final class UserDtos {
             String studentNumber,
             String department) {}
 
-    /** All fields optional; only non-null ones are applied. */
     public record UpdateUserRequest(
             String fullName,
             @Email String email,

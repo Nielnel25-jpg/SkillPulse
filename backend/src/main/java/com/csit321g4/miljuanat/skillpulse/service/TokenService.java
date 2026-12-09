@@ -12,7 +12,6 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-/** Issues and verifies HMAC-SHA256 signed bearer tokens with an expiration timestamp. */
 @Service
 public class TokenService {
 

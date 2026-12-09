@@ -49,7 +49,6 @@ export default function TakeAssessmentPage() {
   }
   useEffect(() => { submitRef.current = submit; });
 
-  // Client-side countdown; auto-submits at zero.
   useEffect(() => {
     if (secondsLeft === null) return;
     if (secondsLeft <= 0) { submitRef.current(); return; }

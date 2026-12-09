@@ -51,7 +51,6 @@ public class SubmissionService {
         this.systemSettings = systemSettings;
     }
 
-    /** Auto-grades multiple-choice questions and stores short-answer responses for instructor grading. */
     public SubmissionResponse submit(Student student, Long assessmentId, SubmitRequest req) {
         Assessment a = assessments.findById(assessmentId).orElseThrow(() -> ApiException.notFound("Assessment not found"));
         if (a.getStatus() != AssessmentStatus.PUBLISHED) throw ApiException.conflict("This assessment is not open");
@@ -107,14 +106,12 @@ public class SubmissionService {
         sub.setMaxScore(max);
         Submission saved = submissions.save(sub);
 
-        // Auto-recalculate persistent competency mastery for the student (BE-09 & BE-10)
         recalculateStudentMastery(student);
         auditLog.log("SUBMISSION", student.getEmail(), "ASSESSMENT", "Submitted assessment #" + assessmentId + " (Score: " + score + "/" + max + ")");
 
         return toResponse(saved, true);
     }
 
-    /** Recalculates and persists competency mastery levels for all skills attempted by the student. */
     public void recalculateStudentMastery(Student student) {
         double masteryThreshold = systemSettings.getMasteryThreshold();
         List<Object[]> rows = answers.masteryByStudent(student.getId());
@@ -149,7 +146,6 @@ public class SubmissionService {
         return toResponse(s, true);
     }
 
-    /** Student mastery per skill, weakest first. Uses persisted competency_mastery when available. */
     @Transactional(readOnly = true)
     public List<SkillMasteryResponse> studentMastery(Student student) {
         double masteryThreshold = systemSettings.getMasteryThreshold();
@@ -168,7 +164,6 @@ public class SubmissionService {
         return toMastery(answers.masteryByStudent(student.getId()), masteryThreshold);
     }
 
-    /** Class analytics for an instructor: weakest skills first, plus only students enrolled in the instructor's classes. */
     @Transactional(readOnly = true)
     public ClassAnalytics analytics(Instructor instructor, Double threshold) {
         double t = threshold == null ? systemSettings.getAtRiskThreshold() : threshold;
@@ -207,13 +202,11 @@ public class SubmissionService {
                 submissions.countByAssessmentInstructorIdForEnrolledStudents(instructor.getId()));
     }
 
-    /** Weak-skill practice recommendation service (BE-21). */
     @Transactional(readOnly = true)
     public List<RecommendationResponse> recommendations(Student student) {
         return buildRecommendations(studentMastery(student), systemSettings.getMasteryThreshold());
     }
 
-    /** Anonymized class average comparison per skill across the student's enrolled classes (FE-18). */
     @Transactional(readOnly = true)
     public List<SkillComparisonItem> classComparison(Student student) {
         Map<Long, SkillMasteryResponse> mySkills = new LinkedHashMap<>();
@@ -239,7 +232,6 @@ public class SubmissionService {
         return result;
     }
 
-    /** Per-class student dashboard: class-scoped quizzes, mastery breakdown, trends, and recommendations. */
     @Transactional(readOnly = true)
     public StudentClassDashboardResponse studentClassDashboard(Student student, Long classroomId) {
         Classroom c = classrooms.findById(classroomId)
@@ -340,7 +332,6 @@ public class SubmissionService {
         return list;
     }
 
-    /** Student historical trend query (BE-20). */
     @Transactional(readOnly = true)
     public List<TrendItem> trends(Student student) {
         return submissions.findByStudentIdOrderBySubmittedAtDesc(student.getId()).stream()
@@ -356,7 +347,6 @@ public class SubmissionService {
                 .toList();
     }
 
-    /** Individual student drill-down for instructor, scoped to students enrolled in this instructor's classes (BE-15, FE-12). */
     @Transactional(readOnly = true)
     public StudentDrilldown studentDrilldown(Instructor instructor, Long studentId) {
         Student s = studentRepo.findById(studentId)
@@ -380,7 +370,6 @@ public class SubmissionService {
         return new StudentDrilldown(s.getId(), s.getFullName(), s.getEmail(), s.getStudentNumber(), mastery, subs);
     }
 
-    /** Manual grading & instructor feedback comment (BE-22, FE-19). */
     public SubmissionResponse gradeAnswer(Instructor instructor, Long answerId, GradeAnswerRequest req) {
         Answer ans = answers.findById(answerId).orElseThrow(() -> ApiException.notFound("Answer not found"));
         Submission sub = ans.getSubmission();
@@ -400,12 +389,10 @@ public class SubmissionService {
         }
         answers.save(ans);
 
-        // Recalculate submission score
         int totalScore = sub.getAnswers().stream().mapToInt(Answer::getPointsAwarded).sum();
         sub.setScore(totalScore);
         submissions.save(sub);
 
-        // Recalculate student mastery
         recalculateStudentMastery(sub.getStudent());
         auditLog.log("GRADE_ANSWER", instructor.getEmail(), "ANSWER", "Graded answer #" + answerId + " on submission #" + sub.getId());
 

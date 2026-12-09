@@ -63,7 +63,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Centered Auth Pages */
 .container {
   min-height: 100vh;
   display: flex;
@@ -95,7 +94,6 @@ body {
   margin-bottom: 1.5rem;
 }
 
-/* Forms & Inputs */
 .form-group {
   margin-bottom: 1rem;
 }
@@ -162,7 +160,6 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -255,7 +252,6 @@ input[type="checkbox"] {
   border-color: var(--danger);
 }
 
-/* Alerts */
 .alert {
   padding: 0.75rem 1rem;
   border-radius: 12px;
@@ -292,9 +288,6 @@ input[type="checkbox"] {
   margin: 1.5rem 0;
 }
 
-/* =========================================================
-   App Shell: Left Sidebar + Top Header Bar (LittleBee style)
-   ========================================================= */
 .app-shell {
   display: grid;
   grid-template-columns: 236px 1fr;
@@ -521,7 +514,6 @@ input[type="checkbox"] {
   gap: 0.6rem;
 }
 
-/* Responsive Shell */
 @media (max-width: 860px) {
   .app-shell {
     grid-template-columns: 1fr;
@@ -561,7 +553,6 @@ input[type="checkbox"] {
   }
 }
 
-/* Page Containers & Headings */
 .page-content {
   max-width: 620px;
   margin: 0 auto;
@@ -601,7 +592,6 @@ input[type="checkbox"] {
 
 .info-row .label { color: var(--muted); min-width: 120px; }
 
-/* Badges */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -649,7 +639,6 @@ input[type="checkbox"] {
   border-color: rgba(245, 196, 81, 0.34);
 }
 
-/* Feature Panels */
 .panel {
   background: var(--card);
   border: 1px solid var(--border);
@@ -690,7 +679,6 @@ input[type="checkbox"] {
 
 .link-btn:hover { text-decoration: underline; }
 
-/* Mastery bars */
 .bar-row {
   display: grid;
   grid-template-columns: 170px 1fr 56px;
@@ -718,7 +706,6 @@ input[type="checkbox"] {
 .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .bar-pct { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
 
-/* Quiz options */
 .option {
   display: flex;
   gap: 0.65rem;
@@ -746,9 +733,6 @@ input[type="checkbox"] {
   color: var(--text);
 }
 
-/* =========================================================
-   Profile Page (Mobile Card Aesthetic from Reference 2)
-   ========================================================= */
 .profile-shell {
   max-width: 560px;
   margin: 0 auto;
@@ -983,9 +967,6 @@ input[type="checkbox"] {
   border: 1px solid var(--border);
 }
 
-/* =========================================================
-   Confirm Modal Dialog
-   ========================================================= */
 .modal-backdrop {
   position: fixed;
   inset: 0;

@@ -105,7 +105,6 @@ function StudentView({ user }) {
     return () => { ignore = true; };
   }, [user.token]);
 
-  // Overall student average
   const totalEarned = mastery ? mastery.reduce((acc, curr) => acc + curr.earned, 0) : 0;
   const totalPossible = mastery ? mastery.reduce((acc, curr) => acc + curr.possible, 0) : 0;
   const overallPct = totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 100) : 0;
@@ -129,7 +128,6 @@ function StudentView({ user }) {
     <>
       {error && <div className="alert alert-error">{error}</div>}
 
-      {/* Progress Cards (FE-10) */}
       <div className="grid-2">
         <div className="panel">
           <div className="muted">Overall Mastery Proficiency</div>
@@ -155,13 +153,12 @@ function StudentView({ user }) {
               style={{ width: 'auto' }}
               onClick={handleDownloadCsv}
             >
-              📥 Download Mastery CSV Report
+              Download Mastery CSV Report
             </button>
           </div>
         </div>
       </div>
 
-      {/* Weak-Skill Recommendations (FE-18) */}
       {recommendations.length > 0 && (
         <div className="panel" style={{ borderLeft: '4px solid #f59e0b' }}>
           <h2>Personalized Practice Recommendations</h2>
@@ -184,7 +181,6 @@ function StudentView({ user }) {
         </div>
       )}
 
-      {/* Mastery Trend Chart & Anonymized Class Comparison (FE-18) */}
       <div className="grid-2">
         <div className="panel">
           <div className="row-between" style={{ marginBottom: '0.5rem' }}>
@@ -253,7 +249,6 @@ function StudentView({ user }) {
         </div>
       </div>
 
-      {/* Mastery Breakdown (FE-14) */}
       <div className="panel">
         <div className="row-between">
           <h2>Your Skill Mastery Breakdown <span className="muted">(Weakest First)</span></h2>
@@ -262,7 +257,6 @@ function StudentView({ user }) {
         {mastery ? <MasteryBars items={mastery} /> : <p className="muted">Loading…</p>}
       </div>
 
-      {/* Enrolled Classes */}
       <div className="panel">
         <div className="row-between" style={{ marginBottom: '0.75rem' }}>
           <h2 style={{ margin: 0 }}>My Enrolled Classes ({enrolledClasses.length})</h2>
@@ -298,7 +292,6 @@ function StudentView({ user }) {
         )}
       </div>
 
-      {/* Available Assessments */}
       <div className="panel">
         <h2>Available Assessments</h2>
         {!available ? <p className="muted">Loading…</p> : available.length === 0 ? <p className="muted">Nothing published yet.</p> :
@@ -310,7 +303,7 @@ function StudentView({ user }) {
                 <div className="muted">
                   {a.questionCount} questions · {a.instructorName}
                   {a.dueAt ? ` · Due ${new Date(a.dueAt).toLocaleString()}` : ''}
-                  {a.timeLimitMinutes ? ` · ⏱️ ${a.timeLimitMinutes} min limit` : ''}
+                  {a.timeLimitMinutes ? ` · ${a.timeLimitMinutes} min limit` : ''}
                 </div>
               </div>
               {a.submitted
@@ -441,9 +434,9 @@ function AdminView({ user }) {
           Configure institution-wide diagnostic thresholds, monitor administrative audit logging, manage users, and import bulk taxonomies.
         </p>
         <div className="row">
-          <Link className="btn btn-primary btn-sm" to="/admin/users">👥 User Directory &amp; Roles</Link>
-          <Link className="btn btn-primary btn-sm" to="/admin/skills">🏷️ Skill Taxonomy Manager</Link>
-          <Link className="btn btn-primary btn-sm" to="/admin/system">⚙️ Thresholds &amp; Audit Logs</Link>
+          <Link className="btn btn-primary btn-sm" to="/admin/users">User Directory &amp; Roles</Link>
+          <Link className="btn btn-primary btn-sm" to="/admin/skills">Skill Taxonomy Manager</Link>
+          <Link className="btn btn-primary btn-sm" to="/admin/system">Thresholds &amp; Audit Logs</Link>
         </div>
       </div>
     </>

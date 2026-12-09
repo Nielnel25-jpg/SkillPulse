@@ -3,7 +3,6 @@ package com.csit321g4.miljuanat.skillpulse.entity;
 import jakarta.persistence.*;
 import java.time.Instant;
 
-/** Links a student to a class they have enrolled in. */
 @Entity
 @Table(
     name = "enrollments",

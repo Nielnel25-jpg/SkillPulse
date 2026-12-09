@@ -250,7 +250,7 @@ export default function StudentClassDashboardPage() {
           disabled={!mastery.length}
           onClick={exportClassMasteryCsv}
         >
-          📥 Export Class Mastery CSV
+          Export Class Mastery CSV
         </button>
       </div>
 
@@ -268,7 +268,6 @@ export default function StudentClassDashboardPage() {
 
       {error && <div className="alert alert-error">{error}</div>}
 
-      {/* Summary KPIs */}
       <div className="grid-3" style={{ marginBottom: '1.5rem' }}>
         <div className="panel" style={{ marginBottom: 0 }}>
           <div className="muted">Class Mastery</div>
@@ -306,7 +305,6 @@ export default function StudentClassDashboardPage() {
         </div>
       </div>
 
-      {/* Class Quizzes */}
       <div className="panel">
         <div className="row-between" style={{ marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
           <h2 style={{ margin: 0 }}>Class Quizzes ({filteredQuizzes.length})</h2>
@@ -374,7 +372,7 @@ export default function StudentClassDashboardPage() {
                         ? ` · Due ${new Date(q.dueAt).toLocaleString()}`
                         : ''}
                     {isMissing ? ' · No submission' : ''}
-                    {q.timeLimitMinutes ? ` · ⏱️ ${q.timeLimitMinutes} min limit` : ''}
+                    {q.timeLimitMinutes ? ` · ${q.timeLimitMinutes} min limit` : ''}
                   </div>
                 </div>
                 {isCompleted ? (
@@ -398,7 +396,6 @@ export default function StudentClassDashboardPage() {
         )}
       </div>
 
-      {/* Recommendations */}
       {recommendations.length > 0 && (
         <div className="panel" style={{ borderLeft: '4px solid #f59e0b' }}>
           <h2>Class Practice Recommendations</h2>
@@ -421,7 +418,6 @@ export default function StudentClassDashboardPage() {
         </div>
       )}
 
-      {/* Analytics: Skill Mastery & Score Trend */}
       <div className="grid-2">
         <div className="panel">
           <div className="row-between" style={{ marginBottom: '1rem' }}>

@@ -23,7 +23,6 @@ async function request(method, path, body, token) {
 }
 
 export const api = {
-  // auth
   register: (body) => request('POST', '/auth/register', body),
   login: (body) => request('POST', '/auth/login', body),
   verifyResetEmail: (email) => request('POST', '/auth/forgot-password/verify', { email }),
@@ -33,7 +32,6 @@ export const api = {
   getMe: (id, token) => request('GET', `/admin/users/${id}`, null, token),
   updateMe: (id, body, token) => request('PUT', `/admin/users/${id}`, body, token),
 
-  // admin: user management
   getUsers: (role, token) => request('GET', role ? `/admin/users?role=${role}` : '/admin/users', null, token),
   getUser: (id, token) => request('GET', `/admin/users/${id}`, null, token),
   createUser: (body, token) => request('POST', '/admin/users', body, token),
@@ -43,7 +41,6 @@ export const api = {
   deleteUserPermanently: (id, token) => request('DELETE', `/admin/users/${id}/permanent`, null, token),
   bulkImportUsers: (csvText, token) => request('POST', '/admin/users/bulk-import', csvText, token),
 
-  // admin: system & audit logs
   getAuditLogs: (token, filters = {}) => {
     const params = new URLSearchParams();
     if (filters.action) params.set('action', filters.action);
@@ -58,13 +55,11 @@ export const api = {
   getSettings: (token) => request('GET', '/admin/settings', null, token),
   updateSettings: (body, token) => request('PUT', '/admin/settings', body, token),
 
-  // skills
   getSkills: (t) => request('GET', '/skills', null, t),
   createSkill: (body, t) => request('POST', '/skills', body, t),
   deleteSkill: (id, t) => request('DELETE', `/skills/${id}`, null, t),
   bulkImportSkills: (csvText, t) => request('POST', '/skills/bulk-import', csvText, t),
 
-  // instructor: classes
   myClasses: (t) => request('GET', '/classes/mine', null, t),
   createClass: (body, t) => request('POST', '/classes', body, t),
   getClass: (id, t) => request('GET', `/classes/${id}`, null, t),
@@ -72,7 +67,6 @@ export const api = {
   deleteClass: (id, t) => request('DELETE', `/classes/${id}`, null, t),
   removeStudentFromClass: (classId, studentId, t) => request('DELETE', `/classes/${classId}/students/${studentId}`, null, t),
 
-  // student: classes & enrollment
   availableClasses: (t) => request('GET', '/classes/available', null, t),
   enrolledClasses: (t) => request('GET', '/classes/enrolled', null, t),
   studentClassDashboard: (classId, t) => request('GET', `/classes/${classId}/dashboard`, null, t),
@@ -80,7 +74,6 @@ export const api = {
   enrollByCode: (code, t) => request('POST', '/classes/enroll', { code }, t),
   unenrollFromClass: (id, t) => request('DELETE', `/classes/${id}/enroll`, null, t),
 
-  // instructor: assessments
   myAssessments: (t) => request('GET', '/assessments/mine', null, t),
   createAssessment: (body, t) => request('POST', '/assessments', body, t),
   getAssessment: (id, t) => request('GET', `/assessments/${id}`, null, t),
@@ -100,7 +93,6 @@ export const api = {
   getStudentDrilldown: (studentId, t) => request('GET', `/instructor/student/${studentId}`, null, t),
   gradeAnswerFeedback: (answerId, body, t) => request('POST', `/instructor/answers/${answerId}/feedback`, body, t),
 
-  // student
   availableAssessments: (t) => request('GET', '/assessments/available', null, t),
   submit: (id, answers, t) => request('POST', `/assessments/${id}/submit`, { answers }, t),
   myResult: (assessmentId, t) => request('GET', `/student/submissions/assessment/${assessmentId}`, null, t),

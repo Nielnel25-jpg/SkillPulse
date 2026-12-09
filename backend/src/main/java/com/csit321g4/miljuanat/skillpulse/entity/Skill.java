@@ -2,7 +2,6 @@ package com.csit321g4.miljuanat.skillpulse.entity;
 
 import jakarta.persistence.*;
 
-/** A skill/topic in the taxonomy. Optional parent gives a hierarchy (e.g. Algebra > Quadratics). */
 @Entity
 @Table(name = "skills")
 public class Skill {

@@ -6,10 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-/** Mastery = SUM(points awarded) / SUM(points possible), aggregated in the database. */
 public interface AnswerRepository extends JpaRepository<Answer, Long> {
 
-    /** rows: [skillId, skillName, earned, possible] for one student. */
     @Query("""
         select q.skill.id, q.skill.name, sum(a.pointsAwarded), sum(q.points)
         from Answer a join a.question q
@@ -18,7 +16,6 @@ public interface AnswerRepository extends JpaRepository<Answer, Long> {
         """)
     List<Object[]> masteryByStudent(@Param("studentId") Long studentId);
 
-    /** rows: [skillId, skillName, earned, possible] for one student within one class. */
     @Query("""
         select q.skill.id, q.skill.name, sum(a.pointsAwarded), sum(q.points)
         from Answer a join a.question q
@@ -28,7 +25,6 @@ public interface AnswerRepository extends JpaRepository<Answer, Long> {
         """)
     List<Object[]> masteryByStudentForClassroom(@Param("studentId") Long studentId, @Param("classroomId") Long classroomId);
 
-    /** rows: [skillId, skillName, earned, possible] for one enrolled student within one instructor's class assessments. */
     @Query("""
         select q.skill.id, q.skill.name, sum(a.pointsAwarded), sum(q.points)
         from Answer a join a.question q join a.submission sub
@@ -44,7 +40,6 @@ public interface AnswerRepository extends JpaRepository<Answer, Long> {
         """)
     List<Object[]> masteryByStudentForInstructor(@Param("studentId") Long studentId, @Param("instructorId") Long instructorId);
 
-    /** rows: [skillId, skillName, earned, possible] across enrolled students of an instructor's class assessments. */
     @Query("""
         select q.skill.id, q.skill.name, sum(a.pointsAwarded), sum(q.points)
         from Answer a join a.question q join a.submission sub
@@ -59,7 +54,6 @@ public interface AnswerRepository extends JpaRepository<Answer, Long> {
         """)
     List<Object[]> masteryByInstructor(@Param("instructorId") Long instructorId);
 
-    /** rows: [studentId, fullName, earned, possible] per enrolled student of an instructor's class assessments. */
     @Query("""
         select s.id, s.fullName, sum(a.pointsAwarded), sum(q.points)
         from Answer a join a.question q join a.submission sub join sub.student s
@@ -74,10 +68,6 @@ public interface AnswerRepository extends JpaRepository<Answer, Long> {
         """)
     List<Object[]> overallByStudentForInstructor(@Param("instructorId") Long instructorId);
 
-    /**
-     * Anonymized aggregate mastery per skill across all enrolled students in the classrooms
-     * that :studentId is enrolled in. rows: [skillId, skillName, earned, possible, studentCount].
-     */
     @Query("""
         select q.skill.id, q.skill.name, sum(a.pointsAwarded), sum(q.points), count(distinct sub.student.id)
         from Answer a join a.question q join a.submission sub

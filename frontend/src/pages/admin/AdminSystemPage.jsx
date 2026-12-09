@@ -52,7 +52,6 @@ export default function AdminSystemPage() {
       const res = await api.updateSettings(settings, user?.token);
       setSettings((prev) => ({ ...prev, ...res }));
       setSuccess('System thresholds and settings saved successfully!');
-      // Refresh audit logs
       const updatedLogs = await api.getAuditLogs(user?.token, filters);
       setAuditLogs(updatedLogs || []);
     } catch (err) {
@@ -99,7 +98,6 @@ export default function AdminSystemPage() {
       {success && <div className="alert alert-success">{success}</div>}
 
       <div className="grid-2">
-        {/* Settings Form */}
         <div className="panel">
           <h2>Diagnostic Threshold Configuration</h2>
           <form onSubmit={handleSaveSettings}>
@@ -146,7 +144,6 @@ export default function AdminSystemPage() {
           </form>
         </div>
 
-        {/* Audit Log Overview */}
         <div className="panel">
           <div className="row-between" style={{ marginBottom: '0.75rem' }}>
             <h2 style={{ margin: 0 }}>System Audit Logs ({auditLogs.length})</h2>

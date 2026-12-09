@@ -1,4 +1,3 @@
-/** Horizontal mastery bars. Items: { skillId, skillName, percent }. Colour: <50 weak, <75 mid, else strong. */
 export default function MasteryBars({ items }) {
   if (!items?.length) return <p className="muted">No data yet.</p>;
   return (
